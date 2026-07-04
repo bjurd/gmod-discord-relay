@@ -12,10 +12,14 @@ local function ProcessReference(Data, SendMessageData)
 
 	if Data.message_reference.type == REFERENCE_REPLY then
 		local Referenced = Data.referenced_message
-		local ReferencedUser = discord.oop.ConstructNew("User", Referenced.author)
-		-- There is no Referenced.member, so we can't color their name too unfortunately
+		local Name = "Unknown User"
 
-		local Name = relay.util.GetUserName(ReferencedUser)
+		if istable(Referenced) and Referenced.author then
+			local ReferencedUser = discord.oop.ConstructNew("User", Referenced.author)
+			-- There is no Referenced.member, so we can't color their name too unfortunately
+
+			Name = relay.util.GetUserName(ReferencedUser)
+		end
 
 		table.insert(SendMessageData, 3, Color(175, 175, 175, 255)) -- TODO: This is kind of cursed
 		table.insert(SendMessageData, 4, " replying to ")
