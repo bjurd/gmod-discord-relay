@@ -113,7 +113,9 @@ function rutil.MarkdownEscape(String)
 	end
 
 	for Key, URL in next, URLs do
-		String = string.gsub(String, string.PatternSafe(Key), URL)
+		String = string.gsub(String, string.PatternSafe(Key), function()
+			return URL
+		end)
 	end
 
 	return String -- LuaLS crying about multiple returns
