@@ -79,6 +79,7 @@ function IsCombiningCode(Code)
 	end
 	if Code >= 0xFE00 and Code <= 0xFE0F then return true end -- Variation
 	if Code >= 0xE0000 and Code <= 0xE007F then return true end -- Tag
+	if Code >= 0xE0080 and Code <= 0xE00FF then return true end -- Someone had a name with these idk wtf they are
 	if Code >= 0xE0100 and Code <= 0xE01EF then return true end -- Variatio
 
 	return false
