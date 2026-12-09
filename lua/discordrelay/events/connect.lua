@@ -7,7 +7,7 @@ hook.Add("player_connect", "DiscordRelay::OnConnect", function(Data)
 	local Description = Format("%s connected", relay.util.MarkdownEscape(Username))
 
 	local Message = discord.messages.Begin()
-		:WithUsername(discord.strings.CleanUsername(Username))
+		:WithUsername(relay.util.CleanUsernameFallback(Username, SteanID))
 		:WithEmbed()
 			:WithAuthor()
 				:WithName(SteamID)

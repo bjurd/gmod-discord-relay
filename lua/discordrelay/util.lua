@@ -131,6 +131,24 @@ function rutil.CleanUsername(Username)
 	return Username
 end
 
+--- Fixes up an in-game username to use as the webhook username, with an optional fallback for invalid names
+--- @param Username string
+--- @param Fallback string|nil
+--- @return string
+function rutil.CleanUsernameFallback(Username, Fallback)
+	Username = discord.strings.CleanUsername(Username)
+
+	if Username == "Player" and Fallback then
+		if discord.strings.CleanUsername(Fallback) == Fallback then
+			return Fallback
+		else -- Nice fallback idiot
+			return "Player"
+		end
+	end
+
+	return Username
+end
+
 --- Returns (or attempts to) a Player's Steam name
 --- TODO: Make this use the Steam API
 --- @param Player Player
