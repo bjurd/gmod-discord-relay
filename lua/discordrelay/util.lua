@@ -139,11 +139,7 @@ function rutil.CleanUsernameFallback(Username, Fallback)
 	Username = discord.strings.CleanUsername(Username)
 
 	if Username == "Player" and Fallback then
-		if discord.strings.CleanUsername(Fallback) == Fallback then
-			return Fallback
-		else -- Nice fallback idiot
-			return "Player"
-		end
+		return discord.strings.CleanUsername(Fallback)
 	end
 
 	return Username

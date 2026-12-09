@@ -11,7 +11,7 @@ hook.Add("player_disconnect", "DiscordRelay::OnDisconnect", function(Data)
 	local Description = Format("%s disconnected (%s)", relay.util.MarkdownEscape(Username), Reason)
 
 	local Message = discord.messages.Begin()
-		:WithUsername(discord.strings.CleanUsernameFallback(Username, SteamID))
+		:WithUsername(relay.util.CleanUsernameFallback(Username, SteamID64))
 		:WithEmbed()
 			:WithAuthor()
 				:WithName(SteamID)
