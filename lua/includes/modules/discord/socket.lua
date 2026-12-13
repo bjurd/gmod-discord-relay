@@ -146,16 +146,24 @@ function Connect(Socket, Token)
 	Socket:open()
 end
 
---- Closes a socket (if it's connected) and removes it from the list
+--- Closes a socket and removes it from the list
 --- @param Socket WEBSOCKET A GWSockets socket instance
 --- @param Instant boolean? Whether or not to instantly close. Defaults to false
 function Close(Socket, Instant)
-	if Socket:isConnected() then
-		if Instant then
-			Socket:closeNow()
-		else
-			Socket:close()
-		end
+	-- Stop callbacks from running because of hook/timer whatever it is
+	Socket.onConnected = nil
+	Socket.onDisconnected = nil
+	Socket.onMessage = nil
+	Socket.onError = nil
+
+	if isstring(Socket.HearbeatIdentifier) then
+		timer.Remove(Socket.HearbeatIdentifier)
+	end
+
+	if Instant then
+		Socket:closeNow()
+	else
+		Socket:close()
 	end
 
 	List[Socket] = nil
@@ -163,7 +171,7 @@ function Close(Socket, Instant)
 	if Socket.SessionID then
 		logging.DevLog(LOG_SUCCESS, "Closed socket session %s", Socket.SessionID)
 	else
-		logging.DevLog(LOG_WARNING, "Closed unknown socket %s", Socket)
+		logging.DevLog(LOG_WARNING, "Closed unknown socket %s", tostring(Socket))
 	end
 end
 
@@ -196,6 +204,7 @@ function Resume(Socket)
 	end
 
 	Prepare(NewSocket)
+	List[NewSocket] = true
 	Connect(NewSocket, SocketData.Token)
 
 	logging.Log(LOG_SUCCESS, "Starting socket resume for %s", SocketData.SessionID)

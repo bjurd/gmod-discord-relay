@@ -134,5 +134,22 @@ function relay.Launch()
 	hook.Add("GetGameDescription", "DiscordRelay::InitialBroadcast", relay.Init)
 end
 
+function relay.Reload()
+	local Config = include("discordrelay/config.lua")
+
+	if not Config then
+		discord.logging.Log(LOG_ERROR, "Couldn't reload the relay config, keeping the current connection")
+		return
+	end
+
+	relay.config = Config
+
+	include("discordrelay/init.lua")
+
+	relay.LoadEvents()
+	relay.LoadCommands()
+	relay.Init()
+end
+
 -- Let's go!
 hook.Add("InitPostEntity", "DiscordRelay::Launch", relay.Launch)

@@ -1,12 +1,10 @@
-local Readied = false
-
 hook.Add("DiscordRelay::DispatchEvent", "DEFAULT::SendOnlineMessage", function(Event, Socket)
 	if Event ~= "READY" then return end
 
-	if Readied then
+	if relay.Readied then
 		return
 	else
-		Readied = true
+		relay.Readied = true
 	end
 
 	local Footer = Format("IP Address: %s", game.GetIPAddress())

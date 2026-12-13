@@ -3,21 +3,26 @@ local conn = relay.conn
 local config = relay.config
 
 --- Creates and connects a websocket to Discord
+--- If one already exists, it gets killed
 function conn.Initialize()
 	if not relay.util.IsNonEmptyStr(config.token) then
 		discord.logging.Log(LOG_ERROR, "No token provided in relay configuration file, the relay will be nonfunctional!")
 		return
 	end
 
-	if not conn.Instance then
-		local Version = tonumber(config.api)
-		conn.Instance = discord.socket.Create(Version)
-	end
+	local Version = tonumber(config.api)
+	local NewSocket = discord.socket.Create(Version)
 
-	if not conn.Instance then
+	if not NewSocket then
 		-- The internals log this already
 		return
 	end
+
+	if conn.Instance then
+		discord.socket.Close(conn.Instance)
+	end
+
+	conn.Instance = NewSocket
 
 	discord.socket.Connect(conn.Instance, config.token)
 end
